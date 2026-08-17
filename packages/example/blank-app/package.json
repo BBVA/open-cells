@@ -14,14 +14,13 @@
     "@open-cells/core": "^1.2.0",
     "@open-cells/element-controller": "^1.0.5",
     "@open-cells/page-controller": "^1.0.5",
-    "lit": "^3.0.0"
+    "lit": "^3.3.3"
   },
   "devDependencies": {
-    "typescript": "^5.4.5",
-    "vite": "^7.3.1"
+    "typescript": "^7.0.2",
+    "vite": "^8.2.1"
   },
   "engines": {
-    "node": ">=18.15.0",
-    "npm": ">=7.0.0"
+    "node": ">=22.0.0"
   }
 }
