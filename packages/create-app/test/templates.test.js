@@ -1,4 +1,5 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import fs from 'node:fs';
 import { mkdtempSync, rmSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -38,7 +39,82 @@ describe('render — blank scaffold', () => {
   });
 
   afterEach(() => {
+    vi.restoreAllMocks();
     rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  it('rejects a template replaced by a symbolic link before opening', () => {
+    const sourceDir = join(tmpDir, 'templates');
+    const sourcePath = join(sourceDir, 'message.txt.tpl');
+    const outputDir = join(tmpDir, 'output');
+    const targetPath = join(tmpDir, 'private.txt');
+    fs.mkdirSync(sourceDir);
+    fs.writeFileSync(sourcePath, 'Hello');
+    fs.writeFileSync(targetPath, 'Private content');
+    const openSync = fs.openSync;
+    vi.spyOn(fs, 'openSync').mockImplementationOnce((filePath, flags) => {
+      fs.unlinkSync(sourcePath);
+      fs.symlinkSync(targetPath, sourcePath);
+      return openSync(filePath, flags);
+    });
+
+    expect(() => render(sourceDir, {}, outputDir)).toThrow();
+    expect(existsSync(join(outputDir, 'message.txt'))).toBe(false);
+  });
+
+  it('rejects a template replaced by another regular file before opening', () => {
+    const sourceDir = join(tmpDir, 'templates');
+    const sourcePath = join(sourceDir, 'message.txt.tpl');
+    const outputDir = join(tmpDir, 'output');
+    fs.mkdirSync(sourceDir);
+    fs.writeFileSync(sourcePath, 'Hello');
+    const openSync = fs.openSync;
+    const open = vi.spyOn(fs, 'openSync').mockImplementationOnce((filePath, flags) => {
+      fs.renameSync(sourcePath, join(sourceDir, 'original.tpl'));
+      fs.writeFileSync(sourcePath, 'Replaced content');
+      return openSync(filePath, flags);
+    });
+    const close = vi.spyOn(fs, 'closeSync');
+
+    expect(() => render(sourceDir, {}, outputDir)).toThrow('Template changed before opening');
+    expect(existsSync(join(outputDir, 'message.txt'))).toBe(false);
+    expect(close).toHaveBeenCalledWith(open.mock.results[0].value);
+  });
+
+  it('reads the checked descriptor even if the template path is replaced', () => {
+    const sourceDir = join(tmpDir, 'templates');
+    const sourcePath = join(sourceDir, 'message.txt.tpl');
+    const outputDir = join(tmpDir, 'output');
+    fs.mkdirSync(sourceDir);
+    fs.writeFileSync(sourcePath, 'Hello {{ name }}!');
+    const fstatSync = fs.fstatSync;
+    const check = vi.spyOn(fs, 'fstatSync').mockImplementationOnce((descriptor) => {
+      const stats = fstatSync(descriptor);
+      fs.renameSync(sourcePath, join(sourceDir, 'original.tpl'));
+      fs.writeFileSync(sourcePath, 'Replaced content');
+      return stats;
+    });
+    const close = vi.spyOn(fs, 'closeSync');
+
+    render(sourceDir, { name: 'world' }, outputDir);
+
+    expect(readFileSync(join(outputDir, 'message.txt'), 'utf-8')).toBe('Hello world!');
+    expect(close).toHaveBeenCalledWith(check.mock.calls[0][0]);
+  });
+
+  it('closes the template descriptor when reading fails', () => {
+    const sourceDir = join(tmpDir, 'templates');
+    fs.mkdirSync(sourceDir);
+    fs.writeFileSync(join(sourceDir, 'message.txt.tpl'), 'Hello');
+    const failure = new Error('Unable to read template');
+    const read = vi.spyOn(fs, 'readFileSync').mockImplementationOnce(() => {
+      throw failure;
+    });
+    const close = vi.spyOn(fs, 'closeSync');
+
+    expect(() => render(sourceDir, {}, join(tmpDir, 'output'))).toThrow(failure);
+    expect(typeof read.mock.calls[0][0]).toBe('number');
+    expect(close).toHaveBeenCalledWith(read.mock.calls[0][0]);
   });
 
   it('creates the output directory when it does not exist', () => {

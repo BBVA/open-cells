@@ -1,5 +1,11 @@
 # pwbrouser
 
+## 1.1.0-rc.0
+
+### Minor Changes
+
+- fix vulnerabilities
+
 ## 1.0.1
 
 ### Patch Changes

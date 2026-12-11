@@ -199,7 +199,7 @@ export async function browser_storage_state(
   const filename = params.filename as string | undefined;
   const state = await ctx.context.storageState();
   if (filename) {
-    await fs.writeFile(filename, JSON.stringify(state, null, 2));
+    await fs.writeFile(filename, JSON.stringify(state, null, 2), { flag: "wx", mode: 0o600 });
     return { storageState: filename, url: ctx.page.url() };
   }
   return { storageState: state, url: ctx.page.url() };

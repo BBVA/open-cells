@@ -1,5 +1,14 @@
 # @open-cells/element-controller
 
+## 1.0.7-rc.0
+
+### Patch Changes
+
+- Updated dependencies [79b1c11]
+- Updated dependencies
+- Updated dependencies [6b85d3a]
+  - @open-cells/core-plugin@1.3.0-rc.0
+
 ## 1.0.6
 
 ### Patch Changes

@@ -39,6 +39,39 @@ describe('Route', () => {
       const regex = route._getRegExp('/test/:id');
       expect(regex).to.be.instanceOf(RegExp);
     });
+
+    it('should normalize trailing slashes while preserving route parameters', () => {
+      for (const pattern of ['/test/:id', '/test/:id/', '/test/:id///']) {
+        const regex = route._getRegExp(pattern);
+        expect(regex.test('/test/123')).to.be.true;
+        expect(regex.test('/test/123///')).to.be.true;
+        expect(regex.test('/test/123/extra')).to.be.false;
+      }
+    });
+
+    it('should preserve wildcard route matching', () => {
+      for (const pattern of ['/test/*', '/test///*']) {
+        const regex = route._getRegExp(pattern);
+        expect(regex.test('/test/child')).to.be.true;
+        expect(regex.test('/test')).to.be.false;
+        expect(regex.test('/testing/child')).to.be.false;
+      }
+    });
+  });
+
+  describe('TRAILING_SLASHES', () => {
+    it('should replace or append trailing slashes', () => {
+      for (const pattern of ['/test', '/test/', '/test///']) {
+        expect(pattern.replace(Route.TRAILING_SLASHES, '/*')).to.equal('/test/*');
+      }
+      expect(''.replace(Route.TRAILING_SLASHES, '/*')).to.equal('/*');
+      expect('///'.replace(Route.TRAILING_SLASHES, '/*')).to.equal('/*');
+    });
+
+    it('should preserve long internal slash runs followed by a non-slash', () => {
+      const pattern = '/test' + '/'.repeat(100000) + 'end';
+      expect(pattern.replace(Route.TRAILING_SLASHES, '/*')).to.equal(pattern + '/*');
+    });
   });
 
   describe('#path', () => {

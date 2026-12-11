@@ -1,5 +1,14 @@
 # @open-cells/page-mixin
 
+## 1.2.5-rc.0
+
+### Patch Changes
+
+- Updated dependencies [79b1c11]
+- Updated dependencies
+- Updated dependencies [6b85d3a]
+  - @open-cells/core-plugin@1.3.0-rc.0
+
 ## 1.2.4
 
 ### Patch Changes
