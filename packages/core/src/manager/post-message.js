@@ -85,7 +85,11 @@ export class PostMessageManager {
    */
   setupPostMessages() {
     if (this.enabled) {
-      window.addEventListener('message', ({ data }) => {
+      window.addEventListener('message', messageEvent => {
+        if (messageEvent.origin !== this.postMessageTargetOrigin) {
+          return;
+        }
+        const { data } = messageEvent;
         if (data.event) {
           const channel = this.bridgeChannelManager.getPostMessageChannel(data.event);
           const evt = this.componentConnector.createEvent(data.event, data.detail);

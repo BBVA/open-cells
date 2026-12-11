@@ -1,5 +1,26 @@
 # @open-cells/core-plugin
 
+## 1.3.0-rc.0
+
+### Minor Changes
+
+- 79b1c11: add goBack API
+- fix vulnerabilities
+
+### Patch Changes
+
+- 6b85d3a: Add goBack API to core-plugin
+- Updated dependencies [79b1c11]
+- Updated dependencies
+- Updated dependencies [6b85d3a]
+  - @open-cells/core@1.3.0-rc.0
+
+## Unreleased
+
+### Added
+
+- Expose `goBack()` to elements using the core plugin, including `PageMixin` pages.
+
 ## 1.2.4
 
 ### Patch Changes

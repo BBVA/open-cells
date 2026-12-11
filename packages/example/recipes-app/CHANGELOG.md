@@ -1,5 +1,17 @@
 # @open-cells/recipes-app
 
+## 0.2.6-rc.0
+
+### Patch Changes
+
+- Updated dependencies [79b1c11]
+- Updated dependencies
+- Updated dependencies [6b85d3a]
+  - @open-cells/core@1.3.0-rc.0
+  - @open-cells/element-controller@1.0.7-rc.0
+  - @open-cells/page-mixin@1.2.5-rc.0
+  - @open-cells/page-controller@1.0.7-rc.0
+
 ## 0.2.5
 
 ### Patch Changes

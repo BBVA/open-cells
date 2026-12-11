@@ -33,7 +33,7 @@ export class Route {
    *
    * @type {RegExp}
    */
-  static TRAILING_SLASHES = /\/*$/;
+  static TRAILING_SLASHES = /(?<!\/)\/*$/;
 
   /**
    * The name of the route.

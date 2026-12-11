@@ -1,4 +1,4 @@
-import { RouteData } from '@open-cells/core/types';
+import { NavigationWithParams, RouteData } from '@open-cells/core/types';
 
 export interface CoreAPI {
   constructor(host: any);
@@ -7,6 +7,7 @@ export interface CoreAPI {
   publish: (channelName: string, value: any, options?: Object) => void;
   publishOn: (channelName: string, htmlElement: HTMLElement, eventName: string) => void;
   navigate: (page: string, params: Object) => void;
+  goBack: () => NavigationWithParams | undefined;
   updateInterceptorContext: (ctx: Object) => void;
   resetInterceptorContext: () => void;
   getInterceptorContext: () => Object;
