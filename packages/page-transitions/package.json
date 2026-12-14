@@ -8,6 +8,9 @@
     "./page-transition-head-styles.js": "./page-transition-head-styles.js"
   },
   "main": "index.js",
+  "repository": {
+    "url": "https://github.com/BBVA/open-cells"
+  },  
   "type": "module",
   "license": "Apache-2.0",
   "files": [

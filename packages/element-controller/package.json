@@ -3,6 +3,9 @@
   "version": "1.0.7-rc.0",
   "main": "index.js",
   "types": "types/index.d.ts",
+  "repository": {
+    "url": "https://github.com/BBVA/open-cells"
+  },  
   "scripts": {
     "build": "echo \"Building element...\""
   },

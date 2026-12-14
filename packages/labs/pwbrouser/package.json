@@ -1,9 +1,12 @@
 {
-  "name": "pwbrouser",
+  "name": "@open-cells/pwbrouser",
   "version": "1.1.0-rc.0",
   "description": "Playwright browser automation CLI tool",
   "type": "module",
   "main": "dist/src/server.js",
+  "repository": {
+    "url": "https://github.com/BBVA/open-cells"
+  },
   "bin": {
     "pwbrouser": "./dist/cli.js"
   },

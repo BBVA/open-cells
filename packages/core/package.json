@@ -5,6 +5,9 @@
   "type": "module",
   "types": "types/index.d.ts",
   "main": "src/index.js",
+  "repository": {
+    "url": "https://github.com/BBVA/open-cells"
+  },  
   "engines": {
     "node": ">=22.0.0"
   },

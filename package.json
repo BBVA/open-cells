@@ -6,6 +6,9 @@
   "license": "Apache-2.0",
   "author": "",
   "main": "index.js",
+  "repository": {
+    "url": "https://github.com/BBVA/open-cells"
+  },
   "scripts": {
     "clean": "find . -name \"node_modules\" -type d -prune -exec rm -rf '{}' +",
     "build": "wireit",

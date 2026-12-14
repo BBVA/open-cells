@@ -15,6 +15,9 @@
     "translation",
     "mixin"
   ],
+  "repository": {
+    "url": "https://github.com/BBVA/open-cells"
+  },  
   "exports": {
     ".": "./index.js"
   },

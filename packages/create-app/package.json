@@ -4,6 +4,9 @@
   "description": "Scaffold for Open Cells apps",
   "license": "MIT",
   "type": "module",
+  "repository": {
+    "url": "https://github.com/BBVA/open-cells"
+  },  
   "author": "Julio E. Castillo Anselmi",
   "bin": {
     "create-app": "./src/create.js"
