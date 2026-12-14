@@ -18,72 +18,137 @@ jobs:
           node-version: '22'
           registry-url: 'https://registry.npmjs.org'
       - name: Install dependencies and build
+        id: build_packages
         run: |
           npm install --global npm@^11.5.1
           npm i --package-lock-only
           npm ci 
           npm run build --if-present
       - name: Publish core package on NPM.js
+        if: ${{ !cancelled() && steps.build_packages.outcome == 'success' }}
         working-directory: ./packages/core
         run: |
-          if npm info @open-cells/core@$(jq -r .version < package.json) > /dev/null 2>&1; then
-            echo "Version already published"
+          NAME=$(jq -r .name package.json)
+          VERSION=$(jq -r .version package.json)
+          TAG=latest
+          if [[ "${VERSION%%+*}" == *-* ]]; then
+            TAG=next
+          fi
+          if npm info "$NAME@$VERSION" > /dev/null 2>&1; then
+            echo "$NAME@$VERSION already published"
           else
-            npm publish --tag next
+            echo "Publishing $NAME@$VERSION with dist-tag $TAG"
+            npm publish --tag "$TAG"
           fi
       - name: Publish core-plugin package on NPM.js
+        if: ${{ !cancelled() && steps.build_packages.outcome == 'success' }}
         working-directory: ./packages/core-plugin
         run: |
-          if npm info @open-cells/core-plugin@$(jq -r .version < package.json) > /dev/null 2>&1; then
-            echo "Version already published"
+          NAME=$(jq -r .name package.json)
+          VERSION=$(jq -r .version package.json)
+          TAG=latest
+          if [[ "${VERSION%%+*}" == *-* ]]; then
+            TAG=next
+          fi
+          if npm info "$NAME@$VERSION" > /dev/null 2>&1; then
+            echo "$NAME@$VERSION already published"
           else
-            npm publish || echo "Publish failed"
+            echo "Publishing $NAME@$VERSION with dist-tag $TAG"
+            npm publish --tag "$TAG"
           fi
       - name: Publish element-controller package on NPM.js
+        if: ${{ !cancelled() && steps.build_packages.outcome == 'success' }}
         working-directory: ./packages/element-controller
         run: |
-          if npm info @open-cells/element-controller@$(jq -r .version < package.json) > /dev/null 2>&1; then
-            echo "Version already published"
+          NAME=$(jq -r .name package.json)
+          VERSION=$(jq -r .version package.json)
+          TAG=latest
+          if [[ "${VERSION%%+*}" == *-* ]]; then
+            TAG=next
+          fi
+          if npm info "$NAME@$VERSION" > /dev/null 2>&1; then
+            echo "$NAME@$VERSION already published"
           else
-            npm publish || echo "Publish failed"
+            echo "Publishing $NAME@$VERSION with dist-tag $TAG"
+            npm publish --tag "$TAG"
           fi
       - name: Publish page-controller package on NPM.js
+        if: ${{ !cancelled() && steps.build_packages.outcome == 'success' }}
         working-directory: ./packages/page-controller
         run: |
-          if npm info @open-cells/page-controller@$(jq -r .version < package.json) > /dev/null 2>&1; then
-            echo "Version already published"
+          NAME=$(jq -r .name package.json)
+          VERSION=$(jq -r .version package.json)
+          TAG=latest
+          if [[ "${VERSION%%+*}" == *-* ]]; then
+            TAG=next
+          fi
+          if npm info "$NAME@$VERSION" > /dev/null 2>&1; then
+            echo "$NAME@$VERSION already published"
           else
-            npm publish || echo "Publish failed"
+            echo "Publishing $NAME@$VERSION with dist-tag $TAG"
+            npm publish --tag "$TAG"
           fi
       - name: Publish page-mixin package on NPM.js
+        if: ${{ !cancelled() && steps.build_packages.outcome == 'success' }}
         working-directory: ./packages/page-mixin
         run: |
-          if npm info @open-cells/page-mixin@$(jq -r .version < package.json) > /dev/null 2>&1; then
-            echo "Version already published"
+          NAME=$(jq -r .name package.json)
+          VERSION=$(jq -r .version package.json)
+          TAG=latest
+          if [[ "${VERSION%%+*}" == *-* ]]; then
+            TAG=next
+          fi
+          if npm info "$NAME@$VERSION" > /dev/null 2>&1; then
+            echo "$NAME@$VERSION already published"
           else
-            npm publish || echo "Publish failed"
+            echo "Publishing $NAME@$VERSION with dist-tag $TAG"
+            npm publish --tag "$TAG"
           fi
       - name: Publish page-transitions package on NPM.js
+        if: ${{ !cancelled() && steps.build_packages.outcome == 'success' }}
         working-directory: ./packages/page-transitions
         run: |
-          if npm info @open-cells/page-transitions@$(jq -r .version < package.json) > /dev/null 2>&1; then
-            echo "Version already published"
+          NAME=$(jq -r .name package.json)
+          VERSION=$(jq -r .version package.json)
+          TAG=latest
+          if [[ "${VERSION%%+*}" == *-* ]]; then
+            TAG=next
+          fi
+          if npm info "$NAME@$VERSION" > /dev/null 2>&1; then
+            echo "$NAME@$VERSION already published"
           else
-            npm publish || echo "Publish failed"
+            echo "Publishing $NAME@$VERSION with dist-tag $TAG"
+            npm publish --tag "$TAG"
           fi
       - name: Publish localize package on NPM.js
+        if: ${{ !cancelled() && steps.build_packages.outcome == 'success' }}
         working-directory: ./packages/localize
         run: |
-          if npm info @open-cells/localize@$(jq -r .version < package.json) > /dev/null 2>&1; then
-            echo "Version already published"
+          NAME=$(jq -r .name package.json)
+          VERSION=$(jq -r .version package.json)
+          TAG=latest
+          if [[ "${VERSION%%+*}" == *-* ]]; then
+            TAG=next
+          fi
+          if npm info "$NAME@$VERSION" > /dev/null 2>&1; then
+            echo "$NAME@$VERSION already published"
           else
-            npm publish || echo "Publish failed"
+            echo "Publishing $NAME@$VERSION with dist-tag $TAG"
+            npm publish --tag "$TAG"
           fi
       - name: Publish create-app package on NPM.js
+        if: ${{ !cancelled() && steps.build_packages.outcome == 'success' }}
         working-directory: ./packages/create-app
         run: |
-          if npm info @open-cells/create-app@$(jq -r .version < package.json) > /dev/null 2>&1; then
-            echo "Version already published"
+          NAME=$(jq -r .name package.json)
+          VERSION=$(jq -r .version package.json)
+          TAG=latest
+          if [[ "${VERSION%%+*}" == *-* ]]; then
+            TAG=next
+          fi
+          if npm info "$NAME@$VERSION" > /dev/null 2>&1; then
+            echo "$NAME@$VERSION already published"
           else
-            npm publish || echo "Publish failed"
+            echo "Publishing $NAME@$VERSION with dist-tag $TAG"
+            npm publish --tag "$TAG"
           fi
