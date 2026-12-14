@@ -3,6 +3,9 @@ on:
   release:
     types: [created]
   workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,8 +30,6 @@ jobs:
           else
             npm publish || echo "Publish failed"
           fi
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_PUBLISH_TOKEN }}
       - name: Publish core-plugin package on NPM.js
         working-directory: ./packages/core-plugin
         run: |
@@ -37,8 +38,6 @@ jobs:
           else
             npm publish || echo "Publish failed"
           fi
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_PUBLISH_TOKEN }}
       - name: Publish element-controller package on NPM.js
         working-directory: ./packages/element-controller
         run: |
@@ -47,8 +46,6 @@ jobs:
           else
             npm publish || echo "Publish failed"
           fi
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_PUBLISH_TOKEN }}
       - name: Publish page-controller package on NPM.js
         working-directory: ./packages/page-controller
         run: |
@@ -57,8 +54,6 @@ jobs:
           else
             npm publish || echo "Publish failed"
           fi
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_PUBLISH_TOKEN }}
       - name: Publish page-mixin package on NPM.js
         working-directory: ./packages/page-mixin
         run: |
@@ -67,8 +62,6 @@ jobs:
           else
             npm publish || echo "Publish failed"
           fi
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_PUBLISH_TOKEN }}
       - name: Publish page-transitions package on NPM.js
         working-directory: ./packages/page-transitions
         run: |
@@ -77,8 +70,6 @@ jobs:
           else
             npm publish || echo "Publish failed"
           fi
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_PUBLISH_TOKEN }}
       - name: Publish localize package on NPM.js
         working-directory: ./packages/localize
         run: |
@@ -87,8 +78,6 @@ jobs:
           else
             npm publish || echo "Publish failed"
           fi
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_PUBLISH_TOKEN }}
       - name: Publish create-app package on NPM.js
         working-directory: ./packages/create-app
         run: |
@@ -97,5 +86,3 @@ jobs:
           else
             npm publish || echo "Publish failed"
           fi
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_PUBLISH_TOKEN }}
