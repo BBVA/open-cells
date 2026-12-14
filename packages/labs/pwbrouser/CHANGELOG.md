@@ -1,5 +1,11 @@
 # pwbrouser
 
+## 1.1.0-rc.1
+
+### Minor Changes
+
+- bb64686: new rc
+
 ## 1.1.0-rc.0
 
 ### Minor Changes

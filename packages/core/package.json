@@ -1,13 +1,13 @@
 {
   "name": "@open-cells/core",
-  "version": "1.3.0-rc.1",
+  "version": "1.3.0-rc.2",
   "description": "Open Cells Core",
   "type": "module",
   "types": "types/index.d.ts",
   "main": "src/index.js",
   "repository": {
     "url": "https://github.com/BBVA/open-cells"
-  },  
+  },
   "engines": {
     "node": ">=22.0.0"
   },

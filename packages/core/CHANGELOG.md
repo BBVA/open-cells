@@ -1,5 +1,11 @@
 # @open-cells/core
 
+## 1.3.0-rc.2
+
+### Minor Changes
+
+- bb64686: new rc
+
 ## 1.3.0-rc.0
 
 ### Minor Changes

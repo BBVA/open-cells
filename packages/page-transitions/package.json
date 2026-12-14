@@ -1,6 +1,6 @@
 {
   "name": "@open-cells/page-transitions",
-  "version": "1.0.2",
+  "version": "1.1.0-rc.0",
   "description": "",
   "keywords": [],
   "exports": {
@@ -10,7 +10,7 @@
   "main": "index.js",
   "repository": {
     "url": "https://github.com/BBVA/open-cells"
-  },  
+  },
   "type": "module",
   "license": "Apache-2.0",
   "files": [

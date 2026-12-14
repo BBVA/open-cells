@@ -20,8 +20,7 @@
     "beta:off": "node scripts/preExit.js",
     "rc:on": "node scripts/preEnter.js rc",
     "rc:off": "node scripts/preExit.js",
-    "version": "npm run changeset version && npm run create-app:update",
-    "create-app:update": "npm --prefix ./packages/create-app run update"
+    "version": "npm run changeset version"
   },
   "keywords": [],
   "devDependencies": {

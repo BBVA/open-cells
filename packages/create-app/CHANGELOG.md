@@ -1,5 +1,11 @@
 # Cells create-app
 
+## 1.3.0-rc.1
+
+### Minor Changes
+
+- bb64686: new rc
+
 ## 1.3.0-rc.0
 
 ### Minor Changes

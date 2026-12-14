@@ -1,5 +1,16 @@
 # @open-cells/core-plugin
 
+## 1.3.0-rc.1
+
+### Minor Changes
+
+- bb64686: new rc
+
+### Patch Changes
+
+- Updated dependencies [bb64686]
+  - @open-cells/core@1.3.0-rc.2
+
 ## 1.3.0-rc.0
 
 ### Minor Changes

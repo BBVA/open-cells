@@ -1,5 +1,16 @@
 # @open-cells/page-controller
 
+## 1.1.0-rc.1
+
+### Minor Changes
+
+- bb64686: new rc
+
+### Patch Changes
+
+- Updated dependencies [bb64686]
+  - @open-cells/element-controller@1.1.0-rc.1
+
 ## 1.0.7-rc.0
 
 ### Patch Changes
