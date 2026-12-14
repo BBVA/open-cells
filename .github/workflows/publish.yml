@@ -29,7 +29,7 @@ jobs:
           if npm info @open-cells/core@$(jq -r .version < package.json) > /dev/null 2>&1; then
             echo "Version already published"
           else
-            npm publish || echo "Publish failed"
+            npm publish
           fi
       - name: Publish core-plugin package on NPM.js
         working-directory: ./packages/core-plugin
