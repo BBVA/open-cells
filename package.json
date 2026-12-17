@@ -9,6 +9,9 @@
   "repository": {
     "url": "https://github.com/BBVA/open-cells"
   },
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "clean": "find . -name \"node_modules\" -type d -prune -exec rm -rf '{}' +",
     "build": "wireit",

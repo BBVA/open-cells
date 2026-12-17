@@ -1,6 +1,6 @@
 {
   "name": "@open-cells/page-controller",
-  "version": "1.1.0-rc.1",
+  "version": "1.1.0-rc.2",
   "scripts": {
     "build": "echo \"Building page...\""
   },
@@ -18,7 +18,7 @@
     "url": "https://github.com/BBVA/open-cells"
   },
   "dependencies": {
-    "@open-cells/element-controller": "1.1.0-rc.1"
+    "@open-cells/element-controller": "1.1.0-rc.2"
   },
   "description": "",
   "publishConfig": {

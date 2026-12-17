@@ -1,5 +1,11 @@
 # pwbrouser
 
+## 1.1.0-rc.2
+
+### Minor Changes
+
+- update dependencies
+
 ## 1.1.0-rc.1
 
 ### Minor Changes

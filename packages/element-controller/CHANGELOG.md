@@ -1,5 +1,16 @@
 # @open-cells/element-controller
 
+## 1.1.0-rc.2
+
+### Minor Changes
+
+- update dependencies
+
+### Patch Changes
+
+- Updated dependencies
+  - @open-cells/core-plugin@1.3.0-rc.2
+
 ## 1.1.0-rc.1
 
 ### Minor Changes

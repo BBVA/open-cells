@@ -1,6 +1,6 @@
 {
   "name": "@open-cells/localize",
-  "version": "1.3.0-rc.1",
+  "version": "1.3.0-rc.2",
   "description": "Provides internationalization, localization and formatting capabilities for Web Components through the intl messageformat library.",
   "keywords": [
     "intl",
@@ -35,12 +35,12 @@
     "intl-messageformat": "^10.5.11"
   },
   "devDependencies": {
-    "@vitest/browser-playwright": "^4.0.18",
+    "@vitest/browser-playwright": "^5.1.2",
     "lit": "^3.1.2",
     "playwright": "^1.61.1",
     "sinon": "^21.0.1",
     "vite": "^7.3.1",
-    "vitest": "^4.0.18"
+    "vitest": "^5.0.0"
   },
   "publishConfig": {
     "access": "public"

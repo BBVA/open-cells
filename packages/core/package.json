@@ -1,6 +1,6 @@
 {
   "name": "@open-cells/core",
-  "version": "1.3.0-rc.2",
+  "version": "1.3.0-rc.3",
   "description": "Open Cells Core",
   "type": "module",
   "types": "types/index.d.ts",
@@ -34,9 +34,9 @@
     "rxjs": "^7.8.1"
   },
   "devDependencies": {
-    "@vitest/browser": "^4.0.18",
-    "@vitest/browser-playwright": "^4.0.18",
-    "@vitest/coverage-istanbul": "^4.0.18",
+    "@vitest/browser": "^5.1.2",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-istanbul": "^5.1.2",
     "playwright": "^1.58.2"
   },
   "directories": {

@@ -1,5 +1,11 @@
 # Cells create-app
 
+## 1.3.0-rc.2
+
+### Minor Changes
+
+- update dependencies
+
 ## 1.3.0-rc.1
 
 ### Minor Changes

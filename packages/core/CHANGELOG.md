@@ -1,5 +1,11 @@
 # @open-cells/core
 
+## 1.3.0-rc.3
+
+### Minor Changes
+
+- update dependencies
+
 ## 1.3.0-rc.2
 
 ### Minor Changes

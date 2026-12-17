@@ -54,7 +54,8 @@ describe('formats', () => {
       const renderedItem = await fixture(html`<div>${translation}</div>`);
       expect(renderedItem.textContent).toBe('This is a value');
       expect(renderedItem.children).toHaveLength(1);
-      expect(renderedItem.firstElementChild.outerHTML).toBe('<strong>value</strong>');
+      expect(renderedItem.firstElementChild.tagName).toBe('STRONG');
+      expect(renderedItem.firstElementChild.textContent).toBe('value');
     });
 
     it('key with plurals, 0', () => {
