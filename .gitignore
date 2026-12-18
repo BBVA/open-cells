@@ -9,7 +9,6 @@ coverage-reports
 node_modules
 build
 dist
-package-lock.json
 server
 /test-results/
 /playwright-report/
