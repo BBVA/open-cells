@@ -1,5 +1,28 @@
 # @open-cells/core
 
+## 1.3.0-rc.3
+
+### Minor Changes
+
+- update dependencies
+
+## 1.3.0-rc.2
+
+### Minor Changes
+
+- bb64686: new rc
+
+## 1.3.0-rc.0
+
+### Minor Changes
+
+- 79b1c11: add goBack API
+- fix vulnerabilities
+
+### Patch Changes
+
+- 6b85d3a: Add goBack API to core-plugin
+
 ## 1.2.1
 
 ### Patch Changes

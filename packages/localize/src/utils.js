@@ -15,11 +15,25 @@
  */
 
 export const assignMerge = function (destination, source) {
-  const result = destination;
+  const result = Object.assign(Object.create(null), destination || {});
   /* istanbul ignore else */
   if (source) {
     Object.keys(source).forEach(prop => {
-      result[prop] = Object.assign(result[prop] || {}, source[prop]);
+      if (prop === '__proto__' || prop === 'constructor' || prop === 'prototype') {
+        return;
+      }
+      const currentTarget = Object.prototype.hasOwnProperty.call(result, prop) && result[prop];
+      const target =
+        currentTarget && typeof currentTarget === 'object'
+          ? Object.assign(Object.create(null), currentTarget)
+          : Object.create(null);
+      Object.keys(source[prop] || {}).forEach(key => {
+        if (key === '__proto__' || key === 'constructor' || key === 'prototype') {
+          return;
+        }
+        target[key] = source[prop][key];
+      });
+      result[prop] = target;
     });
   }
   return result;

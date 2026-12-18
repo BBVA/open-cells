@@ -52,9 +52,10 @@ describe('formats', () => {
       key = 'html-key';
       const translation = t(key, { b: chunks => html`<strong>${chunks}</strong>` });
       const renderedItem = await fixture(html`<div>${translation}</div>`);
-      expect(renderedItem.innerHTML.replace(/<!--.*?-->/g, '')).toBe(
-        'This is a <strong>value</strong>',
-      );
+      expect(renderedItem.textContent).toBe('This is a value');
+      expect(renderedItem.children).toHaveLength(1);
+      expect(renderedItem.firstElementChild.tagName).toBe('STRONG');
+      expect(renderedItem.firstElementChild.textContent).toBe('value');
     });
 
     it('key with plurals, 0', () => {

@@ -1,5 +1,42 @@
 # blank-app
 
+## 0.2.0-rc.2
+
+### Minor Changes
+
+- update dependencies
+
+### Patch Changes
+
+- Updated dependencies
+  - @open-cells/element-controller@1.1.0-rc.2
+  - @open-cells/page-controller@1.1.0-rc.2
+  - @open-cells/core@1.3.0-rc.3
+
+## 0.2.0-rc.1
+
+### Minor Changes
+
+- bb64686: new rc
+
+### Patch Changes
+
+- Updated dependencies [bb64686]
+  - @open-cells/element-controller@1.1.0-rc.1
+  - @open-cells/page-controller@1.1.0-rc.1
+  - @open-cells/core@1.3.0-rc.2
+
+## 0.1.6-rc.0
+
+### Patch Changes
+
+- Updated dependencies [79b1c11]
+- Updated dependencies
+- Updated dependencies [6b85d3a]
+  - @open-cells/core@1.3.0-rc.0
+  - @open-cells/element-controller@1.0.7-rc.0
+  - @open-cells/page-controller@1.0.7-rc.0
+
 ## 0.1.5
 
 ### Patch Changes

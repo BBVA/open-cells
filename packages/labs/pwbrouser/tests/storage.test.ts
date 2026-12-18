@@ -1,4 +1,6 @@
 import fs from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   browser_cookie_clear,
@@ -355,8 +357,38 @@ describe("browser_storage_state", () => {
     const c = ctx({ context: makeContext({ storageState: vi.fn().mockResolvedValue(state) }) });
     const writeFileSpy = vi.mocked(fs.writeFile).mockResolvedValue(undefined);
     const result = await browser_storage_state(c as never, { filename: "/tmp/state.json" });
-    expect(writeFileSpy).toHaveBeenCalledWith("/tmp/state.json", JSON.stringify(state, null, 2));
+    expect(writeFileSpy).toHaveBeenCalledWith("/tmp/state.json", JSON.stringify(state, null, 2), {
+      flag: "wx",
+      mode: 0o600,
+    });
     expect(result.storageState).toBe("/tmp/state.json");
+  });
+
+  it("creates a private file and rejects existing files and symlinks", async () => {
+    const realFs = await vi.importActual<typeof import("node:fs/promises")>("node:fs/promises");
+    const directory = await realFs.mkdtemp(join(tmpdir(), "pwbrouser-storage-"));
+    const filename = join(directory, "state.json");
+    const link = join(directory, "state-link.json");
+    const state = { cookies: [], origins: [] };
+    try {
+      vi.mocked(fs.writeFile).mockImplementationOnce(realFs.writeFile);
+      await browser_storage_state(ctx() as never, { filename });
+      expect(JSON.parse(await realFs.readFile(filename, "utf-8"))).toEqual(state);
+      if (process.platform !== "win32") {
+        expect((await realFs.stat(filename)).mode & 0o777).toBe(0o600);
+      }
+
+      await realFs.symlink(filename, link);
+      for (const existingPath of [filename, link]) {
+        vi.mocked(fs.writeFile).mockImplementationOnce(realFs.writeFile);
+        await expect(browser_storage_state(ctx() as never, { filename: existingPath })).rejects.toMatchObject({
+          code: "EEXIST",
+        });
+      }
+      expect(await realFs.readFile(filename, "utf-8")).toBe(JSON.stringify(state, null, 2));
+    } finally {
+      await realFs.rm(directory, { recursive: true, force: true });
+    }
   });
 });
 

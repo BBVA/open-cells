@@ -68,6 +68,9 @@ export class CorePlugin {
     this.registerService('navigate', function (page, params) {
       return self.__callBridge('navigate', page, params);
     });
+    this.registerService('goBack', function () {
+      return self.__callBridge('goBack');
+    });
     this.registerService('updateInterceptorContext', function (ctx) {
       return self.__callBridge('updateInterceptorContext', ctx);
     });

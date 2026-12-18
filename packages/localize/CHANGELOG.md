@@ -1,5 +1,23 @@
 # @open-cells/localize
 
+## 1.3.0-rc.2
+
+### Minor Changes
+
+- update dependencies
+
+## 1.3.0-rc.1
+
+### Minor Changes
+
+- bb64686: new rc
+
+## 1.3.0-rc.0
+
+### Minor Changes
+
+- fix vulnerabilities
+
 ## 1.2.0
 
 ### Minor Changes

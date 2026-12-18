@@ -167,20 +167,10 @@ const server = http.createServer(async (req, res) => {
       res.statusCode = 200;
       res.end(JSON.stringify(response));
     } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      console.error(`[Daemon Error] ${message}`);
-
-      let snapshot: string | undefined;
-      try {
-        snapshot =
-          (await (page.ariaSnapshot as (opts?: { ref?: boolean }) => Promise<string | null>)({ ref: true })) ??
-          undefined;
-      } catch {
-        /* ignore */
-      }
+      console.error("[Daemon Error] Request failed:", error);
 
       res.statusCode = 500;
-      const response: ExecuteResponse = { error: { message, snapshot } };
+      const response: ExecuteResponse = { error: { message: "Browser request failed" } };
       res.end(JSON.stringify(response));
     }
   });

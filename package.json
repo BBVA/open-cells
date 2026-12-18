@@ -1,11 +1,17 @@
 {
   "name": "open-cells",
-  "version": "1.0.0",
+  "version": "1.3.0",
   "private": true,
   "description": "",
   "license": "Apache-2.0",
   "author": "",
   "main": "index.js",
+  "repository": {
+    "url": "https://github.com/BBVA/open-cells"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "clean": "find . -name \"node_modules\" -type d -prune -exec rm -rf '{}' +",
     "build": "wireit",
@@ -17,8 +23,7 @@
     "beta:off": "node scripts/preExit.js",
     "rc:on": "node scripts/preEnter.js rc",
     "rc:off": "node scripts/preExit.js",
-    "version": "npm run changeset version && npm run create-app:update",
-    "create-app:update": "npm --prefix ./packages/create-app run update"
+    "version": "npm run changeset version"
   },
   "keywords": [],
   "devDependencies": {

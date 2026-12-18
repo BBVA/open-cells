@@ -6,3 +6,22 @@ find the full documentation for it [in our repository](https://github.com/change
 
 We have a quick list of common questions to get you started engaging with this project in
 [our documentation](https://github.com/changesets/changesets/blob/main/docs/common-questions.md)
+
+## Release candidates
+
+Run `npm run rc:on` to enter RC mode if it is not already active. Add a
+changeset for each package that needs a release, then run
+`npm run changeset -- status` to check the plan and `npm run version` to generate
+the versions and changelogs locally. Each versioning run advances the affected
+RC versions; it does not publish packages.
+
+Changeset package names and the keys in `.changeset/pre.json` must match the
+workspace package names, including after a package rename. Keep the existing
+initial version when renaming a key in the prerelease state.
+
+The root version command only runs Changesets. The current `create-app` uses
+its own templates and no longer provides an `update` script.
+
+Do not exit prerelease mode until preparing a stable release. The current
+publish workflow uses the `next` npm dist-tag for prereleases and does not
+publish the labs package or the private example apps.
